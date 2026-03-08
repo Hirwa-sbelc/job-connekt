@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Job Connect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="registration.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Job Connect</h1>
+            <nav>
+                <a href="home.html" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            </nav>
+            <div class="theme-toggle">
+                <select id="theme-selector" onchange="changeTheme(this.value)">
+                    <option value="light">Light Mode</option>
+                    <option value="dark">Dark Mode</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="welcome-container">
+        <div class="welcome-hero">
+            <h1>Welcome to Job Connect</h1>
+            <p>Your gateway to career opportunities and talent acquisition</p>
+            <div class="animated-arrow">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+
+        <div class="user-type-cards">
+            <div class="user-card">
+                <div class="user-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>Job Seeker</h3>
+                <p>Find your dream job from thousands of listings and connect with top employers</p>
+                <a href="registration.html?type=user" class="btn-user-type">Continue as User</a>
+            </div>
+
+            <div class="user-card">
+                <div class="user-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3>Administrator</h3>
+                <p>Manage job postings, applications, and connect with qualified candidates</p>
+                <a href="register.html?type=admin" class="btn-user-type">Continue as Admin</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Job Connect. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize theme
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.body.className = savedTheme;
+            document.getElementById('theme-selector').value = savedTheme;
+        }
+
+        // Change theme
+        function changeTheme(theme) {
+            document.body.className = theme;
+            localStorage.setItem('theme', theme);
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', initializeTheme);
+
+        // Add animation to arrow
+        const arrow = document.querySelector('.animated-arrow');
+        setInterval(() => {
+            arrow.style.transform = 'translateY(0)';
+            setTimeout(() => {
+                arrow.style.transform = 'translateY(10px)';
+            }, 1000);
+        }, 2000);
+    </script>
+</body>
+</html>

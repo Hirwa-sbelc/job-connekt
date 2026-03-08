@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Listings</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="registration.css">
+</head>
+<body>
+    <header>
+        <div class="profile-container">
+            <div class="profile-avatar" onclick="toggleProfileDropdown()">
+                <img id="user-avatar" src="assets/default-avatar.png" alt="User Avatar">
+                <div id="profile-dropdown" class="profile-dropdown hidden">
+                    <div class="profile-header">
+                        <img id="dropdown-avatar" src="assets/default-avatar.png" alt="User Avatar">
+                        <h3 id="dropdown-name">rene</h3>
+                    </div>
+                    <div class="profile-info">
+                        <p><i class="fas fa-envelope"></i> <span id="dropdown-email">john@example.com</span></p>
+                        <p><i class="fas fa-graduation-cap"></i> <span id="dropdown-education">Bachelor's in Computer Science</span></p>
+                    </div>
+                    <div class="profile-actions">
+                        <button onclick="openMentorship()"><i class="fas fa-chalkboard-teacher"></i> Career Mentorship</button>
+                        <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </div>
+            </div>
+            <h1>Find Your Next Job</h1>
+        </div>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="jobs.html">Jobs</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Sign Up</a>
+            <select id="theme-selector" onchange="changeTheme(this.value)" class="theme-switcher">
+                <option value="light">☀️ Light</option>
+                <option value="dark">🌙 Dark</option>
+            </select>
+        </nav>
+    </header>
+
+    <main>
+        <section class="job-listings">
+            <h2>Latest Job Openings</h2>
+            <div id="jobs-container" class="jobs-grid">
+                <!-- Jobs will be dynamically loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <div id="notification" class="notification hidden">
+        <span id="notification-message">New job posted!</span>
+        <button onclick="hideNotification()">×</button>
+    </div>
+
+    <!-- Application Form Popup -->
+    <div id="application-popup" class="popup-container hidden">
+        <div class="popup-content">
+            <button class="close-btn" onclick="closeApplication()">&times;</button>
+            <h2>Job Application Form</h2>
+            <form id="application-form">
+                <input type="hidden" id="applied-job-id">
+                
+                <div class="form-group">
+                    <label for="applicant-name">Full Name</label>
+                    <input type="text" id="applicant-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="applicant-email">Email</label>
+                    <input type="email" id="applicant-email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="applicant-phone">Phone Number</label>
+                    <input type="tel" id="applicant-phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Preferred Contact Method</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="contact-method" value="email" checked> Email</label>
+                        <label><input type="radio" name="contact-method" value="whatsapp"> WhatsApp</label>
+                        <label><input type="radio" name="contact-method" value="phone"> Phone Call</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cv-upload">Upload CV (PDF/DOC, max 5MB)</label>
+                    <input type="file" id="cv-upload" accept=".pdf,.doc,.docx" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="certificates">Upload Certificates (ZIP if multiple)</label>
+                    <input type="file" id="certificates" accept=".pdf,.doc,.docx,.zip">
+                </div>
+                
+                <div class="form-group">
+                    <label for="requirements-check">
+                        <input type="checkbox" id="requirements-check" required>
+                        I confirm that I meet all the job requirements
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="found-via">Where did you find this job?</label>
+                    <select id="found-via" required>
+                        <option value="">-- Select --</option>
+                        <option value="website">Job Portal Website</option>
+                        <option value="social">Social Media</option>
+                        <option value="friend">Friend/Referral</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="other-source-container" style="display:none;">
+                    <label for="other-source">Please specify</label>
+                    <input type="text" id="other-source">
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mentorship Popup -->
+    <div id="mentorship-popup" class="popup-container hidden">
+        <div class="popup-content mentorship-content">
+            <button class="close-btn" onclick="closeMentorship()">&times;</button>
+            <h2>Career Mentorship</h2>
+            <div class="mentorship-steps">
+                <div class="step active" id="step-1">
+                    <h3>Step 1: Your Education</h3>
+                    <p>We'll recommend careers based on your education level and field.</p>
+                    <div class="form-group">
+                        <label for="mentor-education">Education Level</label>
+                        <select id="mentor-education" onchange="updateEducation()">
+                            <option value="">Select your highest education</option>
+                            <option value="highschool">High School</option>
+                            <option value="diploma">Diploma</option>
+                            <option value="bachelor">Bachelor's Degree</option>
+                            <option value="master">Master's Degree</option>
+                            <option value="phd">PhD</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mentor-field">Field of Study</label>
+                        <input type="text" id="mentor-field" placeholder="e.g. Computer Science, Business">
+                    </div>
+                    <button class="next-btn" onclick="nextStep(2)">Next</button>
+                </div>
+                
+                <div class="step" id="step-2">
+                    <h3>Step 2: Your Skills</h3>
+                    <p>Select skills you're proficient in (select at least 3).</p>
+                    <div class="skills-container">
+                        <div class="skill-category">
+                            <h4>Technical Skills</h4>
+                            <div class="skills-list">
+                                <label><input type="checkbox" name="skill" value="programming"> Programming</label>
+                                <label><input type="checkbox" name="skill" value="data-analysis"> Data Analysis</label>
+                                <label><input type="checkbox" name="skill" value="web-development"> Web Development</label>
+                                <label><input type="checkbox" name="skill" value="mobile-development"> Mobile Development</label>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4>Soft Skills</h4>
+                            <div class="skills-list">
+                                <label><input type="checkbox" name="skill" value="leadership"> Leadership</label>
+                                <label><input type="checkbox" name="skill" value="communication"> Communication</label>
+                                <label><input type="checkbox" name="skill" value="teamwork"> Teamwork</label>
+                                <label><input type="checkbox" name="skill" value="problem-solving"> Problem Solving</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-buttons">
+                        <button class="back-btn" onclick="prevStep(1)">Back</button>
+                        <button class="next-btn" onclick="nextStep(3)">Next</button>
+                    </div>
+                </div>
+                
+                <div class="step" id="step-3">
+                    <h3>Step 3: Your Interests</h3>
+                    <p>What kind of work interests you?</p>
+                    <div class="interests-container">
+                        <label><input type="checkbox" name="interest" value="creative"> Creative Work</label>
+                        <label><input type="checkbox" name="interest" value="technical"> Technical Work</label>
+                        <label><input type="checkbox" name="interest" value="management"> Management</label>
+                        <label><input type="checkbox" name="interest" value="research"> Research</label>
+                    </div>
+                    <div class="step-buttons">
+                        <button class="back-btn" onclick="prevStep(2)">Back</button>
+                        <button class="next-btn" onclick="getRecommendations()">Get Recommendations</button>
+                    </div>
+                </div>
+                
+                <div class="step" id="step-4">
+                    <h3>Recommended Career Paths</h3>
+                    <div id="recommendations-container">
+                        <!-- Recommendations will be loaded here -->
+                    </div>
+                    <div class="step-buttons">
+                        <button class="back-btn" onclick="prevStep(3)">Back</button>
+                        <button class="finish-btn" onclick="closeMentorship()">Finish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; <span id="current-year">2025</span> Job Portal. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

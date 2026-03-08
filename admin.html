@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="registration.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header>
+        <h2>Admin Dashboard</h2>
+    </header>
+
+    <aside class="sidebar">
+        <div class="profile">
+            <img src="falcon😜 (24).jpg" alt="Admin Profile">
+            <h3>rene</h3>
+            <p>admin@example.com</p>
+        </div>
+        <nav>
+            <a href="home.html">Dashboard</a>
+            <a href="#post-job">Post Job</a>
+            <a href="#manage-jobs">Manage Jobs</a>
+            <a href="#settings">Settings</a>
+        </nav>
+    </aside>
+
+    <main>
+        <section id="post-job">
+            <h2>Post a New Job</h2>
+            <form id="job-form">
+                <input type="text" id="job-title" placeholder="Job Title" required>
+                <input type="text" id="company-name" placeholder="Company Name" required>
+                <input type="text" id="job-location" placeholder="Location" required>
+                <textarea id="job-description" placeholder="Job Description" required></textarea>
+                <button type="submit">Post Job</button>
+            </form>
+        </section>
+
+        <section id="manage-jobs">
+            <h2>Manage Jobs</h2>
+            <div id="jobs-container" class="jobs-grid">
+                <!-- Jobs will be dynamically displayed here -->
+            </div>
+        </section>
+      <!-- Add to your admin.html -->
+<section id="settings">
+      <h2>Settings</h2>
+      <div class="theme-selector">
+          <label for="theme-selector">Select Theme:</label>
+          <select id="theme-selector" onchange="changeTheme(this.value)">
+              <option value="light">Light Mode</option>
+              <option value="dark">Dark Mode</option>
+          </select>
+      </div>
+  </section>
+  
+  <section id="view-applicants">
+      <h2>All Applicants</h2>
+      <div id="applicants-container">
+          <!-- Applicants will be displayed here -->
+      </div>
+  </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Job Portal. All rights reserved.</p>
+    </footer>
+    <script src="admin.js"></script>
+</body>
+</html>

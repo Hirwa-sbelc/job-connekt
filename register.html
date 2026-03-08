@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration | Job Connect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="registration.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Job Connect</h1>
+            <nav>
+                <a href="home.html"><i class="fas fa-home"></i> Home</a>
+                <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="register.html" class="active"><i class="fas fa-user-plus"></i> Register</a>
+            </nav>
+            <div class="theme-toggle">
+                <select id="theme-selector" onchange="changeTheme(this.value)">
+                    <option value="light">Light Mode</option>
+                    <option value="dark">Dark Mode</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-container">
+        <div class="auth-card">
+            <h2><i class="fas fa-user-shield"></i> Admin Registration</h2>
+            
+            <div class="registration-steps">
+                <div class="step active" id="step1">1</div>
+                <div class="step" id="step2">2</div>
+                <div class="step" id="step3">3</div>
+            </div>
+            
+            <!-- Step 1: Basic Information -->
+            <div class="form-section active" id="section1">
+                <div class="profile-picture-container">
+                    <div class="profile-picture" id="profilePicture">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <input type="file" id="profilePictureInput" class="profile-picture-input" accept="image/*">
+                    <p>Click to upload profile picture</p>
+                </div>
+                
+                <div class="input-group">
+                    <label for="adminName"><i class="fas fa-user"></i> Admin Name</label>
+                    <input type="text" id="adminName" name="adminName" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="input-group">
+                    <label for="adminEmail"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="adminEmail" name="adminEmail" required placeholder="Enter your email">
+                </div>
+                
+                <div class="input-group">
+                    <label for="adminWhatsApp"><i class="fab fa-whatsapp"></i> WhatsApp Number</label>
+                    <input type="tel" id="adminWhatsApp" name="adminWhatsApp" required placeholder="+1234567890">
+                </div>
+                
+                <div class="input-group">
+                    <label for="adminLocation"><i class="fas fa-map-marker-alt"></i> Location</label>
+                    <input type="text" id="adminLocation" name="adminLocation" required placeholder="Enter your location">
+                </div>
+                
+                <div class="form-navigation">
+                    <button type="button" class="btn-next" onclick="nextStep(1)">Continue <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Email Verification -->
+            <div class="form-section" id="section2">
+                <div class="verification-section">
+                    <h3><i class="fas fa-envelope"></i> Email Verification</h3>
+                    <p>We've sent a verification code to your email address. Please enter it below:</p>
+                    
+                    <div class="input-group">
+                        <label for="verificationCode">Verification Code</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="verificationCode" name="verificationCode" required placeholder="Enter 6-digit code">
+                            <button type="button" class="btn-verify" id="btnSendCode"><i class="fas fa-paper-plane"></i> Send Code</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-navigation">
+                    <button type="button" class="btn-prev" onclick="prevStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button type="button" class="btn-next" id="btnVerifyCode" disabled>Verify Code <i class="fas fa-check"></i></button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Premium Subscription -->
+           <!-- Add this to your existing admin registration page, replacing the premium-section div -->
+<div class="form-section" id="section3">
+      <div class="premium-section">
+          <h3><i class="fas fa-crown"></i> Premium Membership</h3>
+          <p>Upgrade to premium to unlock all admin features:</p>
+          <ul style="text-align: left; margin: 1rem 0; padding-left: 1.5rem;">
+              <li>Unlimited job postings</li>
+              <li>Advanced applicant tracking</li>
+              <li>Priority customer support</li>
+              <li>Analytics dashboard</li>
+          </ul>
+          
+          <button type="button" class="btn-premium" id="btnShowPaymentOptions">
+              <i class="fas fa-credit-card"></i> Pay Premium ($99/year)
+          </button>
+          
+          <p style="text-align: center; margin-top: 1rem;">
+              <a href="admin.html" id="skipPayment">Continue with basic account</a>
+          </p>
+      </div>
+      
+      <div class="form-navigation">
+          <button type="button" class="btn-prev" onclick="prevStep(3)"><i class="fas fa-arrow-left"></i> Back</button>
+          <button type="submit" class="btn-next" id="btnCompleteRegistration" disabled>Complete Registration <i class="fas fa-check-circle"></i></button>
+      </div>
+  </div>
+  
+  <!-- Payment Options Popup -->
+  <div id="paymentPopup" class="payment-popup">
+      <div class="payment-popup-content">
+          <button class="close-payment-popup">&times;</button>
+          <h3><i class="fas fa-money-bill-wave"></i> Select Payment Method</h3>
+          
+          <div class="payment-methods">
+              <div class="payment-method" data-method="visa">
+                  <i class="fab fa-cc-visa"></i>
+                  <span>Visa/Mastercard</span>
+              </div>
+              <div class="payment-method" data-method="mtn">
+                  <i class="fas fa-mobile-alt"></i>
+                  <span>MTN Mobile Money</span>
+              </div>
+              <div class="payment-method" data-method="airtel">
+                  <i class="fas fa-mobile-alt"></i>
+                  <span>Airtel Money</span>
+              </div>
+              <div class="payment-method" data-method="bitcoin">
+                  <i class="fab fa-bitcoin"></i>
+                  <span>Bitcoin</span>
+              </div>
+              <div class="payment-method" data-method="paypal">
+                  <i class="fab fa-paypal"></i>
+                  <span>PayPal</span>
+              </div>
+          </div>
+          
+          <!-- Payment Forms (initially hidden) -->
+          <div class="payment-forms">
+              <!-- Visa/Mastercard Form -->
+              <div class="payment-form" id="visa-form">
+                  <h4><i class="fab fa-cc-visa"></i> Credit/Debit Card</h4>
+                  <div class="input-group">
+                      <label>Card Number</label>
+                      <input type="text" placeholder="1234 5678 9012 3456" class="card-number">
+                  </div>
+                  <div class="card-details">
+                      <div class="input-group">
+                          <label>Expiry Date</label>
+                          <input type="text" placeholder="MM/YY">
+                      </div>
+                      <div class="input-group">
+                          <label>CVV</label>
+                          <input type="text" placeholder="123">
+                      </div>
+                  </div>
+                  <div class="input-group">
+                      <label>Name on Card</label>
+                      <input type="text" placeholder="John Doe">
+                  </div>
+                  <button class="btn-confirm-payment" data-method="visa">Confirm Payment $99</button>
+              </div>
+              
+              <!-- MTN Mobile Money Form -->
+              <div class="payment-form" id="mtn-form">
+                  <h4><i class="fas fa-mobile-alt"></i> MTN Mobile Money</h4>
+                  <div class="input-group">
+                      <label>MTN Phone Number</label>
+                      <input type="tel" placeholder="+256 XXX XXX XXX">
+                  </div>
+                  <div class="input-group">
+                      <label>PIN</label>
+                      <input type="password" placeholder="Mobile Money PIN">
+                  </div>
+                  <p class="payment-instructions">
+                      You will receive a confirmation request on your phone. Please approve the payment.
+                  </p>
+                  <button class="btn-confirm-payment" data-method="mtn">Confirm Payment $99</button>
+              </div>
+              
+              <!-- Airtel Money Form -->
+              <div class="payment-form" id="airtel-form">
+                  <h4><i class="fas fa-mobile-alt"></i> Airtel Money</h4>
+                  <div class="input-group">
+                      <label>Airtel Phone Number</label>
+                      <input type="tel" placeholder="+256 XXX XXX XXX">
+                  </div>
+                  <div class="input-group">
+                      <label>PIN</label>
+                      <input type="password" placeholder="Mobile Money PIN">
+                  </div>
+                  <p class="payment-instructions">
+                      You will receive a confirmation request on your phone. Please approve the payment.
+                  </p>
+                  <button class="btn-confirm-payment" data-method="airtel">Confirm Payment $99</button>
+              </div>
+              
+              <!-- Bitcoin Form -->
+              <div class="payment-form" id="bitcoin-form">
+                  <h4><i class="fab fa-bitcoin"></i> Bitcoin Payment</h4>
+                  <div class="input-group">
+                      <label>Bitcoin Address</label>
+                      <input type="text" placeholder="1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" readonly>
+                  </div>
+                  <div class="qr-code">
+                      <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=bitcoin:1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa?amount=0.0025" alt="Bitcoin QR Code">
+                  </div>
+                  <p class="payment-instructions">
+                      Send exactly 0.0025 BTC to the address above. Payment will be confirmed after 3 network confirmations.
+                  </p>
+                  <button class="btn-confirm-payment" data-method="bitcoin">I've Sent Payment</button>
+              </div>
+              
+              <!-- PayPal Form -->
+              <div class="payment-form" id="paypal-form">
+                  <h4><i class="fab fa-paypal"></i> PayPal</h4>
+                  <div class="input-group">
+                      <label>PayPal Email</label>
+                      <input type="email" placeholder="your@email.com">
+                  </div>
+                  <div class="input-group">
+                      <label>Password</label>
+                      <input type="password" placeholder="PayPal password">
+                  </div>
+                  <button class="btn-confirm-payment" data-method="paypal">Login to PayPal</button>
+              </div>
+          </div>
+      </div>
+  </div>
+  
+  <!-- Add this CSS to your style.css -->
+  <!-- Add this JavaScript to your existing script -->
+  <script src="admin.js" ></script>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Job Connect. All rights reserved.</p>
+            <div class="social-links">
+                <a href="@_mah.zuz_"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
